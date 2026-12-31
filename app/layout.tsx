@@ -6,8 +6,8 @@ const serif = Playfair_Display({ subsets: ["latin"], variable: "--serif" });
 const sans = Inter({ subsets: ["latin"], variable: "--sans" });
 
 export const metadata: Metadata = {
-  title: "WANGOES — Luxury Real Estate with an AI Concierge",
-  description: "Browse curated homes and talk to our AI voice agent, Aria, right from your browser.",
+  title: "WANGOES — AI Voice Agents for Every Business",
+  description: "Deploy a natural-sounding AI voice agent, Aria, that answers calls, qualifies leads and books appointments for your business, right from your browser.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

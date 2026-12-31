@@ -9,14 +9,13 @@ function doPost(e) {
   const args = body.args || {};
   const book = SpreadsheetApp.getActiveSpreadsheet();
 
-  if (body.name === "search_properties") {
-    const [head, ...rows] = book.getSheetByName("Properties").getDataRange().getValues();
+  if (body.name === "search_catalog") {
+    const [head, ...rows] = book.getSheetByName("Catalog").getDataRange().getValues();
     const results = rows
       .map((r) => Object.fromEntries(head.map((h, i) => [String(h).trim().toLowerCase(), r[i]])))
-      .filter((p) => p.id && String(p.status).toLowerCase() !== "sold")
-      .filter((p) => !args.location || String(p.location).toLowerCase().includes(String(args.location).toLowerCase()))
+      .filter((p) => p.id && String(p.status).toLowerCase() !== "unavailable")
+      .filter((p) => !args.category || String(p.category).toLowerCase().includes(String(args.category).toLowerCase()))
       .filter((p) => !args.max_price || Number(p.price) <= args.max_price)
-      .filter((p) => !args.min_beds || Number(p.beds) >= args.min_beds)
       .map(({ image, ...p }) => p);
     return reply({ count: results.length, results: results.slice(0, 5) });
   }

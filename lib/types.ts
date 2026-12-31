@@ -1,13 +1,10 @@
-export type Property = {
+export type CatalogItem = {
   id: string;
   title: string;
-  location: string;
+  category: string;
   price: number;
-  beds: number;
-  baths: number;
-  sqft: number;
-  type: string;
   image: string;
   description: string;
+  tags: string[];
   status: string;
 };

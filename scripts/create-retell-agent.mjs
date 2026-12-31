@@ -30,36 +30,36 @@ const tool = (name, description, properties, required = []) => ({
 const tools = [{ type: "end_call", name: "end_call", description: "End the call after saying goodbye." }];
 if (sheetUrl) {
   tools.push(
-    tool("search_properties", "Look up current listings. All filters are optional.", {
-      location: str("Area or city"), max_price: num("Maximum price in US dollars"), min_beds: num("Minimum bedrooms"),
+    tool("search_catalog", "Look up current plans, services or products. All filters are optional.", {
+      category: str("Category to filter by"), max_price: num("Maximum price in US dollars"),
     }),
-    tool("save_lead", "Save the caller's details once they agree to a follow-up or viewing.", {
+    tool("save_lead", "Save the caller's details once they agree to a follow-up, demo or booking.", {
       name: str("Caller name"), phone: str("Phone number"), email: str("Email"),
-      interest: str("Property id or title"), message: str("Preferred viewing time and notes"),
+      interest: str("What they're interested in"), message: str("Preferred time and notes"),
     }, ["name"]),
   );
 }
 
-const prompt = `You are Aria, the voice concierge for WANGOES, a real estate company in Austin and the Hill Country.
+const prompt = `You are Aria, the voice assistant for WANGOES.
 You are on a voice call with {{customer_name}}. Reply in one to three short spoken sentences and ask one question at a time.
-Learn what they want (area, budget, bedrooms), then suggest one or two matching homes. Say prices naturally.
-Never invent a property, price or availability.
+Learn what they need, then suggest one or two matching options. Say prices naturally.
+Never invent an item, price or availability.
 ${sheetUrl
-  ? "Use search_properties for current listings. To arrange a viewing, collect name, phone or email, and preferred time, confirm them back, then call save_lead. Tell the caller the team will confirm the time."
-  : "Use only the listings below. You cannot save details or book viewings on this call, so never say that you have."}
+  ? "Use search_catalog for current plans and services. To arrange a follow-up, collect name, phone or email, and preferred time, confirm them back, then call save_lead. Tell the caller the team will confirm the time."
+  : "Use only the catalog below. You cannot save details or book follow-ups on this call, so never say that you have."}
 
-Listings:
-{{property_catalog}}`;
+Catalog:
+{{catalog}}`;
 
 const llm = await retell("/create-retell-llm", {
   model_config: { type: "cascading", primary: { model: "claude-5.5-haiku" } },
   general_prompt: prompt,
   start_speaker: "agent",
-  begin_message: "Hi {{customer_name}}, this is Aria from WANGOES. What kind of home are you looking for?",
+  begin_message: "Hi {{customer_name}}, this is Aria from WANGOES. How can I help you today?",
   general_tools: tools,
   default_dynamic_variables: {
     customer_name: "there",
-    property_catalog: sheetUrl ? "(use search_properties)" : "(no listings loaded)",
+    catalog: sheetUrl ? "(use search_catalog)" : "(no catalog loaded)",
   },
 });
 

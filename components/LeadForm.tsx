@@ -23,10 +23,10 @@ export default function LeadForm() {
         <input name="email" type="email" placeholder="Email" />
         <input name="phone" type="tel" placeholder="Phone" />
       </div>
-      <select name="interest" defaultValue="Buying">
-        <option>Buying</option><option>Selling</option><option>Renting</option><option>Investing</option>
+      <select name="interest" defaultValue="Sales">
+        <option>Sales</option><option>Support</option><option>Book a demo</option><option>Partnership</option>
       </select>
-      <textarea name="message" rows={3} placeholder="Tell us what you’re looking for" />
+      <textarea name="message" rows={3} placeholder="Tell us a bit about your business" />
       <button className="btn btn-gold" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Request a call back"}</button>
       {state === "done" && <p className="ok">Thank you — we’ll be in touch shortly.</p>}
       {state === "error" && <p className="err">Something went wrong. Add a name plus email or phone and retry.</p>}

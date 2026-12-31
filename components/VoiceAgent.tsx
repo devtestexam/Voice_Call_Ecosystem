@@ -151,7 +151,7 @@ export default function VoiceAgent() {
             <p className="hint">
               {active && "Say hello…"}
               {!active && loadingTranscript && "Fetching transcript…"}
-              {!active && !loadingTranscript && "Call transcripts are in your Retell dashboard."}
+              {!active && !loadingTranscript && "Call transcripts are saved automatically."}
             </p>
           )}
           {turns.map((t, i) => (

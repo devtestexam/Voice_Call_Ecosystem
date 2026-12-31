@@ -1,19 +1,13 @@
-import { getProperties } from "@/lib/sheets";
-import PropertyGrid from "@/components/PropertyGrid";
 import VoiceAgent from "@/components/VoiceAgent";
 import LeadForm from "@/components/LeadForm";
 
-export const revalidate = 60; // refresh listings from Google Sheets every minute
-
-export default async function Home() {
-  const properties = await getProperties();
+export default function Home() {
   return (
     <>
       <header className="nav">
         <div className="wrap nav-in">
           <a href="#" className="logo"><img src="/wangoes-logo.png" alt="WANGOES" /></a>
           <nav>
-            <a href="#listings">Listings</a>
             <a href="#about">Why us</a>
             <a href="#contact">Contact</a>
             <a href="#agent" className="btn btn-gold sm">Talk to Aria</a>
@@ -23,26 +17,17 @@ export default async function Home() {
 
       <section className="hero">
         <div className="wrap hero-in">
-          <p className="eyebrow">Curated homes · Austin &amp; Hill Country</p>
-          <h1>Find the home that<br />feels like <em>yours.</em></h1>
-          <p className="lead">Browse hand-picked properties, or simply tell our AI concierge what you’re looking for — she’s awake 24/7 and happy to book your viewing.</p>
+          <p className="eyebrow">AI voice agents · for every business</p>
+          <h1>Give your business<br />a voice that <em>never sleeps.</em></h1>
+          <p className="lead">Deploy a natural-sounding AI phone agent that answers questions, qualifies leads and books appointments — on every call, any hour, in any language, for any industry.</p>
           <div className="cta">
-            <a href="#listings" className="btn btn-gold">Explore listings</a>
-            <a href="#agent" className="btn btn-ghost">🎙 Try the AI agent</a>
+            <a href="#agent" className="btn btn-gold">🎙 Try the AI agent</a>
           </div>
           <dl className="stats">
-            <div><dt>$480M+</dt><dd>Sold in 2025</dd></div>
-            <div><dt>1,200</dt><dd>Happy families</dd></div>
-            <div><dt>24/7</dt><dd>AI concierge</dd></div>
+            <div><dt>24/7</dt><dd>Always answering</dd></div>
+            <div><dt>40+</dt><dd>Languages supported</dd></div>
+            <div><dt>&lt;1s</dt><dd>Response time</dd></div>
           </dl>
-        </div>
-      </section>
-
-      <section id="listings" className="section">
-        <div className="wrap">
-          <p className="eyebrow dark">Featured</p>
-          <h2>Properties we love right now</h2>
-          <PropertyGrid properties={properties} />
         </div>
       </section>
 
@@ -53,9 +38,9 @@ export default async function Home() {
       <section id="about" className="section">
         <div className="wrap features">
           {[
-            ["◎", "Local expertise", "Agents who live in the neighbourhoods they sell."],
-            ["✦", "Instant answers", "Our AI concierge replies in seconds, any hour."],
-            ["⌂", "Seamless viewings", "From first call to keys — one smooth journey."],
+            ["◎", "Any industry", "One platform, reconfigured in minutes for your business."],
+            ["✦", "Instant answers", "Our AI agent replies in seconds, any hour of the day."],
+            ["⌂", "Seamless handoff", "From first call to closed deal — one smooth journey."],
           ].map(([i, t, d]) => (
             <div className="feat" key={t}><span>{i}</span><h3>{t}</h3><p>{d}</p></div>
           ))}
@@ -73,7 +58,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="foot"><div className="wrap">© {new Date().getFullYear()} WANGOES Real Estate · Demo site</div></footer>
+      <footer className="foot"><div className="wrap">© {new Date().getFullYear()} WANGOES · AI Voice Agent platform · Demo site</div></footer>
     </>
   );
 }
