@@ -26,7 +26,7 @@ export async function POST(req: Request) {
         agent_override: {
           agent: { language: "hi-IN" },
           retell_llm: {
-            begin_message: `नमस्ते${caller ? ` ${caller}` : ""}, मैं Haven and Co. से Aria बोल रही हूँ। आप किस तरह का घर ढूंढ रहे हैं?`,
+            begin_message: `नमस्ते${caller ? ` ${caller}` : ""}, मैं WANGOES से Aria बोल रही हूँ। आप किस तरह का घर ढूंढ रहे हैं?`,
           },
         },
       }),

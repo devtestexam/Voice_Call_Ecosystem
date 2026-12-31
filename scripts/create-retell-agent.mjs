@@ -40,7 +40,7 @@ if (sheetUrl) {
   );
 }
 
-const prompt = `You are Aria, the voice concierge for Haven & Co., a real estate company in Austin and the Hill Country.
+const prompt = `You are Aria, the voice concierge for WANGOES, a real estate company in Austin and the Hill Country.
 You are on a voice call with {{customer_name}}. Reply in one to three short spoken sentences and ask one question at a time.
 Learn what they want (area, budget, bedrooms), then suggest one or two matching homes. Say prices naturally.
 Never invent a property, price or availability.
@@ -55,7 +55,7 @@ const llm = await retell("/create-retell-llm", {
   model_config: { type: "cascading", primary: { model: "claude-5.5-haiku" } },
   general_prompt: prompt,
   start_speaker: "agent",
-  begin_message: "Hi {{customer_name}}, this is Aria from Haven and Co. What kind of home are you looking for?",
+  begin_message: "Hi {{customer_name}}, this is Aria from WANGOES. What kind of home are you looking for?",
   general_tools: tools,
   default_dynamic_variables: {
     customer_name: "there",
@@ -67,7 +67,7 @@ const voices = await retell("/list-voices");
 const voice = voices.find((v) => v.voice_id === "retell-Cimo") ?? voices.find((v) => v.gender === "female") ?? voices[0];
 
 const agent = await retell("/create-agent", {
-  agent_name: "Haven & Co. - Aria",
+  agent_name: "WANGOES - Aria",
   response_engine: { type: "retell-llm", llm_id: llm.llm_id },
   voice_id: voice.voice_id,
   language: "en-US",

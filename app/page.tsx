@@ -11,7 +11,7 @@ export default async function Home() {
     <>
       <header className="nav">
         <div className="wrap nav-in">
-          <a href="#" className="logo">Haven<span>&amp;</span>Co.</a>
+          <a href="#" className="logo"><img src="/wangoes-logo.png" alt="WANGOES" /></a>
           <nav>
             <a href="#listings">Listings</a>
             <a href="#about">Why us</a>
@@ -47,19 +47,7 @@ export default async function Home() {
       </section>
 
       <section id="agent" className="section agent-sec">
-        <div className="wrap agent-grid">
-          <div>
-            <p className="eyebrow">Live demo</p>
-            <h2 className="light">Meet Aria, your AI real-estate agent</h2>
-            <p className="muted">Press the button, allow your microphone and just talk. Ask about budgets, neighbourhoods or a specific listing — Aria knows our current inventory and can book a viewing.</p>
-            <ul className="ticks">
-              <li>Answers questions about every listing</li>
-              <li>Qualifies budget, timeline &amp; preferences</li>
-              <li>Transcripts are saved to Google Sheets</li>
-            </ul>
-          </div>
-          <VoiceAgent />
-        </div>
+        <VoiceAgent />
       </section>
 
       <section id="about" className="section">
@@ -85,7 +73,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="foot"><div className="wrap">© {new Date().getFullYear()} Haven &amp; Co. Real Estate · Demo site</div></footer>
+      <footer className="foot"><div className="wrap">© {new Date().getFullYear()} WANGOES Real Estate · Demo site</div></footer>
     </>
   );
 }
