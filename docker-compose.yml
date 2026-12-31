@@ -4,13 +4,13 @@ services:
     env_file: .env
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${APP_PORT:-3000}:3000" # reachable only from the server itself; Caddy below exposes it publicly over HTTPS
+      - "127.0.0.1:${APP_PORT:-3020}:3020" # reachable only from the server itself; Caddy below exposes it publicly over HTTPS
 
   # HTTPS with an automatic certificate: DOMAIN=your.domain docker compose --profile https up -d
   caddy:
     image: caddy:2-alpine
     profiles: [https]
-    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to web:3000
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to web:3020
     restart: unless-stopped
     ports:
       - "80:80"

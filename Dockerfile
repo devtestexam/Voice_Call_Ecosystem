@@ -12,5 +12,5 @@ COPY --from=build --chown=node:node /app/package.json /app/next.config.mjs ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
 USER node
-EXPOSE 3000
+EXPOSE 3020
 CMD ["npm", "start"]

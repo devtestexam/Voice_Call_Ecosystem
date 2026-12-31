@@ -13,7 +13,7 @@ try {
   });
 } catch {}
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3020;
 const MODEL = process.env.MODEL || 'claude-haiku-5-5';
 const COMPANY = process.env.COMPANY_NAME || 'Wangoes Realty';
 const properties = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'properties.json'), 'utf8'));
